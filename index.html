@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Las aventuras de Paula y Nachi</title>
+<title>Las aventuras de Pachi</title>
 <meta name="claude:search" content="Juego de aventuras en pixel art sobre los viajes y recuerdos de una pareja, con aspecto de consola portátil de dos pantallas. Un mapa une las paradas y cada una tiene un minijuego táctil y un recuerdo con foto.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex">
@@ -76,7 +76,7 @@ p{text-align:center;text-wrap:pretty}
 </head>
 <body>
 <main id="consola">
- <header><button id="bMapa" hidden>Mapa</button><b id="cab">Paula y Nachi</b><button id="bSon" aria-pressed="true">Sonido: sí</button></header>
+ <header><button id="bMapa" hidden>Mapa</button><b id="cab">Pachi</b><button id="bSon" aria-pressed="true">Sonido: sí</button></header>
  <section class="pant" id="arriba"><div id="marco"><canvas id="lienzo" width="160" height="120" aria-label="Escena del juego" role="img"></canvas><div id="titulo"></div><div id="hud"><span id="h1"></span><span id="h2"></span></div><div id="aviso" aria-live="polite"></div><div id="polaroid" hidden></div></div></section>
  <div id="bisagra"></div>
  <section class="pant" id="abajo"><div id="panel"></div></section>
@@ -161,7 +161,7 @@ const CONTENIDO = {
     vale: "Una cena de zamburiñas para dos",
     valeNota: "Canjeable con Nachi. No caduca.",
     cartucho: "Te falta un cartucho…",
-    cartuchoNota: "Las aventura con Pachi continuará."
+    cartuchoNota: "La aventura con Pachi continuará."
   }
 };
 /* ================= FIN DEL CONTENIDO EDITABLE ================= */
@@ -498,7 +498,7 @@ Object.assign(TEMAS,{
 const BASE=NA.map((f,i)=>({7:".ohssssssssssho.",8:".osskssssssksso.",9:".osskssssssksso."})[i]||f), PAE=PA.map((f,i)=>i>=5&&i<=11?f.replace(/[skpm]/g,'h'):f);
 Object.assign(SP,{
   paulaE:sprite(PAE,PP), nachiG:sprite(NA,{...PN,b:'#2c3f78',B:'#22315f',d:'#2c3f78',z:'#1d1830'}), paulaG:sprite(PAF,{...PP,c:'#f07fa6',C:'#d95f8b',z:'#d95f8b'}),
-  novia:sprite(PA,{...PP,h:'#6b4630',H:'#94664a',c:'#ffffff',C:'#dfe6f5',d:'#ffffff',z:'#dfe6f5'}), novio:sprite(BASE,{...PN,b:'#343a52',B:'#262b40',d:'#343a52',z:'#1d1830'}),
+  novia:sprite(PA,{...PP,h:'#dcae52',H:'#f6d98c',k:'#74431f',c:'#ffffff',C:'#dfe6f5',d:'#ffffff',z:'#dfe6f5'}), novio:sprite(BASE.map((f,i)=>({10:'.ostsssssssstso.',11:'..otttmmmmttto..',12:'...oottttttoo...'})[i]||f),{...PN,t:'#bd8a68',b:'#343a52',B:'#262b40',d:'#343a52',z:'#1d1830'}),
   inv:[['#caa14a','#e8c877','#4fa36a','#37794c'],['#3f2a26','#6b483c','#7a4fb5','#573391'],['#8a8494','#b3adbd','#c7743f','#a35a2c'],['#a3472f','#cc6a4a','#3a8fa8','#2b6f85']].map(([h,H2,b,B],i)=>sprite(i%2?PA:BASE,i%2?{...PP,h,H:H2,c:b,C:B}:{...PN,h,H:H2,b,B,d:'#3b3557'})),
   portero:sprite(BASE,{...PN,b:'#8bd450',B:'#64ad2f',d:'#3b3557',s:'#e0a67d'}),
   portero2:sprite(BASE,{...PN,b:'#8bd450',B:'#64ad2f',d:'#3b3557',s:'#e0a67d'})
